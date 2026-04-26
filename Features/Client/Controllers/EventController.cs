@@ -13,19 +13,20 @@ public class EventController : ControllerBase
 {
     private readonly IEventService _eventService;
     private readonly ILogger<EventController> _logger;
-    private readonly UserContextService _userContextService;
 
-    public EventController(IEventService eventService, ILogger<EventController> logger, UserContextService userContextService)
+    public EventController(IEventService eventService, ILogger<EventController> logger)
     {
         _eventService = eventService;
         _logger = logger;
-        _userContextService = userContextService;
     }
 
-    [HttpGet("me")]
-    private UserContext GetUserIdFromHeader()
+    // Récupérer l'userId directement depuis HttpContext.Items
+    private int? GetUserIdFromHeader()
     {
-        return _userContextService.GetCurrentUser();
+        var userIdStr = Request.Headers["X-User-Id"].ToString();
+        if (int.TryParse(userIdStr, out int userId))
+            return userId;
+        return null;
     }
 
     [HttpGet]

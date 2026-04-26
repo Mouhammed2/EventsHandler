@@ -24,13 +24,34 @@ public class UserProfileService : IUserProfileService
 
     public async Task<UserProfileDto?> GetProfileAsync(string userId)
     {
-        var profile = await _context.UserProfiles
-            .FirstOrDefaultAsync(u => u.UserId == userId);
+        try
+        {
+            var profile = await _context.UserProfiles
+                .FirstOrDefaultAsync(u => u.UserId == userId);
 
-        if (profile == null)
-            return null;
+            if (profile == null) return null;
 
-        return MapToDto(profile);
+            return new UserProfileDto
+            {
+                Id = profile.Id,
+                UserId = profile.UserId,
+                FirstName = profile.FirstName ?? string.Empty,
+                LastName = profile.LastName ?? string.Empty,
+                PhoneNumber = profile.PhoneNumber,
+                Address = profile.Address,
+                City = profile.City,
+                Country = profile.Country,
+                BirthDate = profile.BirthDate,
+                ProfileCompleted = profile.ProfileCompleted,
+                CreatedAt = profile.CreatedAt,
+                UpdatedAt = profile.UpdatedAt
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur dans GetProfileAsync");
+            throw;
+        }
     }
 
     public async Task<UserProfileDto> CompleteProfileAsync(string userId, CompleteProfileDto dto)

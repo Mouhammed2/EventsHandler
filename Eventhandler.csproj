@@ -29,8 +29,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Features\Admin\Contollers\" />
     <Folder Include="Features\Client\DTOs\User\" />
-    <Folder Include="Features\Client\Services\" />
     <Folder Include="Models\Shared\" />
   </ItemGroup>
 

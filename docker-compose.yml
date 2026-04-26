@@ -2,7 +2,8 @@ version: '3.8'
 
 networks:
   microservices-network:
-    driver: bridge
+    external: true
+    name: authgetway-pfa-4year_microservices-network  # ← réseau Auth existant
 
 services:
   eventhandler-db:
@@ -34,7 +35,7 @@ services:
         condition: service_healthy
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://*:5138
+      - ASPNETCORE_URLS=http://+:5138
       - ConnectionStrings__DefaultConnection=Host=eventhandler-db;Port=5432;Database=EventhandlerDb;Username=eventuser;Password=eventpass;
     ports:
       - "5138:5138"

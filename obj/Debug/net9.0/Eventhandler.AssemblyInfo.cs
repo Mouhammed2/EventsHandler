@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Eventhandler")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+896399784fa760614c3a7290152a1e6318a2f777")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c0d016ffd3772dc586b8d18ee3c6bdd81cc1d86")]
 [assembly: System.Reflection.AssemblyProductAttribute("Eventhandler")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Eventhandler")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -427,6 +427,16 @@
     ]
   },
   {
+    "ContainingType": "DebugController",
+    "Method": "GetHeaders",
+    "RelativePath": "api/event/headers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Eventhandler.Features.Client.Controllers.EventController",
     "Method": "GetEventsForMap",
     "RelativePath": "api/event/map",
@@ -456,18 +466,8 @@
     ]
   },
   {
-    "ContainingType": "Eventhandler.Features.Client.Controllers.EventController",
-    "Method": "GetCurrentUser",
-    "RelativePath": "api/event/me",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "Eventhandler.Features.Client.Controllers.UserProfileController",
-    "Method": "GetProfile",
+    "Method": "GetMyProfile",
     "RelativePath": "api/profile",
     "HttpMethod": "GET",
     "IsController": true,
@@ -485,7 +485,7 @@
   },
   {
     "ContainingType": "Eventhandler.Features.Client.Controllers.UserProfileController",
-    "Method": "UpdateProfile",
+    "Method": "UpdateMyProfile",
     "RelativePath": "api/profile",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -509,7 +509,7 @@
   },
   {
     "ContainingType": "Eventhandler.Features.Client.Controllers.UserProfileController",
-    "Method": "CompleteProfile",
+    "Method": "CompleteMyProfile",
     "RelativePath": "api/profile/complete",
     "HttpMethod": "POST",
     "IsController": true,

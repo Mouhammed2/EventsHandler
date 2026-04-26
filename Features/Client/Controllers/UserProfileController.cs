@@ -2,6 +2,7 @@
 using Eventhandler.Models.Shared;
 using Eventhandler.Features.Client.DTOs.User;
 using Eventhandler.Features.Client.Services;
+using Eventhandler.Middleware.DTO;
 
 namespace Eventhandler.Features.Client.Controllers;
 
@@ -19,57 +20,64 @@ public class UserProfileController : ControllerBase
         _logger = logger;
     }
 
-    // Récupérer l'userId depuis le header ajouté par l'API Gateway
-    private string? GetUserIdFromHeader()
+    // Récupérer l'userId directement du header (sans passer par le middleware)
+    private string GetUserIdFromHeader()
     {
-        if (Request.Headers.TryGetValue("X-User-Id", out var userIdHeader))
-        {
-            return userIdHeader.ToString();
-        }
-        return null;
+        return Request.Headers["X-User-Id"].ToString();
     }
 
-    /// <summary>
-    /// Vérifier si le profil existe (appelé après login)
-    /// GET /api/profile/exists
-    /// </summary>
+    // Récupérer le rôle directement du header
+    private string GetUserRoleFromHeader()
+    {
+        var role = Request.Headers["X-User-Role"].ToString();
+        if (role.StartsWith("ROLE_"))
+            role = role.Substring(5);
+        return string.IsNullOrEmpty(role) ? "CLIENT" : role;
+    }
+
+    // ✅ Vérifier si profil existe
     [HttpGet("exists")]
     public async Task<ActionResult<ApiResponseDto<bool>>> ProfileExists()
     {
         try
         {
             var userId = GetUserIdFromHeader();
+
+            _logger.LogInformation($"ProfileExists - UserId: '{userId}'");
+
             if (string.IsNullOrEmpty(userId))
             {
-                return Unauthorized(ApiResponseDto<bool>.Fail("Utilisateur non authentifié"));
+                return Ok(ApiResponseDto<bool>.Ok(false, "Profil non trouvé - Header manquant"));
             }
 
             var exists = await _profileService.ProfileExistsAsync(userId);
+
+            _logger.LogInformation($"ProfileExists - Existe: {exists}");
+
             return Ok(ApiResponseDto<bool>.Ok(exists, exists ? "Profil trouvé" : "Profil non trouvé"));
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erreur lors de la vérification");
-            return StatusCode(500, ApiResponseDto<bool>.Fail("Erreur interne"));
+            _logger.LogError(ex, "Erreur dans ProfileExists");
+            return StatusCode(500, ApiResponseDto<bool>.Fail($"Erreur: {ex.Message}"));
         }
     }
 
-    /// <summary>
-    /// Récupérer le profil de l'utilisateur connecté
-    /// GET /api/profile
-    /// </summary>
+    // ✅ Récupérer son propre profil
     [HttpGet]
-    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> GetProfile()
+    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> GetMyProfile()
     {
         try
         {
             var userId = GetUserIdFromHeader();
+
             if (string.IsNullOrEmpty(userId))
             {
-                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Utilisateur non authentifié"));
+                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Non authentifié - Header manquant"));
             }
 
             var profile = await _profileService.GetProfileAsync(userId);
+
             if (profile == null)
                 return Ok(ApiResponseDto<UserProfileDto>.Fail("Profil non trouvé"));
 
@@ -77,24 +85,22 @@ public class UserProfileController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erreur lors de la récupération");
-            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail("Erreur interne"));
+            _logger.LogError(ex, "Erreur dans GetMyProfile");
+            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail($"Erreur: {ex.Message}"));
         }
     }
 
-    /// <summary>
-    /// Compléter le profil (première connexion)
-    /// POST /api/profile/complete
-    /// </summary>
+    // ✅ Compléter son propre profil
     [HttpPost("complete")]
-    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> CompleteProfile([FromBody] CompleteProfileDto dto)
+    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> CompleteMyProfile([FromBody] CompleteProfileDto dto)
     {
         try
         {
             var userId = GetUserIdFromHeader();
+
             if (string.IsNullOrEmpty(userId))
             {
-                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Utilisateur non authentifié"));
+                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Non authentifié"));
             }
 
             if (!ModelState.IsValid)
@@ -109,24 +115,22 @@ public class UserProfileController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erreur lors de la complétion");
-            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail("Erreur interne"));
+            _logger.LogError(ex, "Erreur dans CompleteMyProfile");
+            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail($"Erreur: {ex.Message}"));
         }
     }
 
-    /// <summary>
-    /// Mettre à jour le profil
-    /// PUT /api/profile
-    /// </summary>
+    // ✅ Mettre à jour son propre profil
     [HttpPut]
-    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> UpdateProfile([FromBody] UpdateProfileDto dto)
+    public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> UpdateMyProfile([FromBody] UpdateProfileDto dto)
     {
         try
         {
             var userId = GetUserIdFromHeader();
+
             if (string.IsNullOrEmpty(userId))
             {
-                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Utilisateur non authentifié"));
+                return Unauthorized(ApiResponseDto<UserProfileDto>.Fail("Non authentifié"));
             }
 
             var result = await _profileService.UpdateProfileAsync(userId, dto);
@@ -138,8 +142,8 @@ public class UserProfileController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erreur lors de la mise à jour");
-            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail("Erreur interne"));
+            _logger.LogError(ex, "Erreur dans UpdateMyProfile");
+            return StatusCode(500, ApiResponseDto<UserProfileDto>.Fail($"Erreur: {ex.Message}"));
         }
     }
 }
