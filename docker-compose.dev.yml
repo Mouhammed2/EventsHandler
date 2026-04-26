@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  eventhandler-db:
+    image: postgres:15-alpine
+    container_name: eventhandler-db-dev
+    environment:
+      POSTGRES_USER: eventuser
+      POSTGRES_PASSWORD: eventpass
+      POSTGRES_DB: EventhandlerDb
+    ports:
+      - "0.0.0.0:5432:5432"  # Ecoute sur toutes les interfaces
+    volumes:
+      - eventhandler_postgres_data_dev:/var/lib/postgresql/data
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf  # Optionnel
+
+volumes:
+  eventhandler_postgres_data_dev:

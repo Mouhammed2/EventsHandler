@@ -1,0 +1,207 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Eventhandler.Data;
+using Eventhandler.Models.Entities;
+using Eventhandler.Models.DTOs.Event;
+using Eventhandler.Helpers.Constants;
+
+namespace Eventhandler.Features.Admin.Services;
+
+public class AdminService : IAdminService
+{
+    private readonly ApplicationDbContext _context;
+    private readonly ILogger<AdminService> _logger;
+
+    public AdminService(ApplicationDbContext context, ILogger<AdminService> logger)
+    {
+        _context = context;
+        _logger = logger;
+    }
+
+    // ===== GESTION DES ÉVÉNEMENTS =====
+
+    public async Task<List<EventResponseDto>> GetAllEventsAsync()
+    {
+        var events = await _context.Events
+            .OrderByDescending(e => e.DateCreation)
+            .Select(e => new
+            {
+                e.Id,
+                e.Titre,
+                e.Description,
+                e.DateDebut,
+                e.DateFin,
+                e.Lieu,
+                PlacesDisponibles = e.NombrePlacesMax - e.NombrePlacesReservees,
+                e.CreateurNom,
+                e.ImageUrl,
+                EstComplet = e.NombrePlacesReservees >= e.NombrePlacesMax,
+                e.Categorie,
+                e.Statut
+            })
+            .ToListAsync();
+
+        return events.Select(e => new EventResponseDto
+        {
+            Id = e.Id,
+            Titre = e.Titre,
+            Description = e.Description,
+            DateDebut = e.DateDebut.ToString("dd/MM/yyyy HH:mm"),
+            DateFin = e.DateFin?.ToString("dd/MM/yyyy HH:mm"),  
+            Lieu = e.Lieu,
+            PlacesDisponibles = e.PlacesDisponibles,
+            Organisateur = e.CreateurNom,
+            ImageUrl = e.ImageUrl,
+            EstComplet = e.EstComplet,
+            Categorie = e.Categorie,
+            Statut = e.Statut
+        }).ToList();
+    }
+
+    public async Task<List<EventResponseDto>> GetPendingEventsAsync()
+    {
+        return await _context.Events
+            .Where(e => e.Statut == EventStatus.EnAttente)
+            .OrderBy(e => e.DateCreation)
+            .Select(e => new EventResponseDto
+            {
+                Id = e.Id,
+                Titre = e.Titre,
+                DateDebut = e.DateDebut.ToString("dd/MM/yyyy HH:mm"),
+                Lieu = e.Lieu,
+                Organisateur = e.CreateurNom,
+                ImageUrl = e.ImageUrl,
+                Statut = e.Statut
+            })
+            .ToListAsync();
+    }
+
+    public async Task<EventResponseDto?> GetEventByIdAsync(int id)
+    {
+        var eventItem = await _context.Events.FindAsync(id);
+        if (eventItem == null) return null;
+
+        return new EventResponseDto
+        {
+            Id = eventItem.Id,
+            Titre = eventItem.Titre,
+            Description = eventItem.Description,
+            DateDebut = eventItem.DateDebut.ToString("dd/MM/yyyy HH:mm"),
+            DateFin = eventItem.DateFin?.ToString("dd/MM/yyyy HH:mm"),
+            Lieu = eventItem.Lieu,
+            PlacesDisponibles = eventItem.NombrePlacesMax - eventItem.NombrePlacesReservees,
+            Organisateur = eventItem.CreateurNom,
+            ImageUrl = eventItem.ImageUrl,
+            EstComplet = eventItem.NombrePlacesReservees >= eventItem.NombrePlacesMax,
+            Categorie = eventItem.Categorie,
+            Statut = eventItem.Statut
+        };
+    }
+
+    // ===== VALIDATION =====
+
+    public async Task<EventResponseDto?> ValidateEventAsync(int eventId)
+    {
+        var eventItem = await _context.Events.FindAsync(eventId);
+        if (eventItem == null) return null;
+
+        eventItem.Statut = EventStatus.Valide;
+        eventItem.DateValidation = DateTime.UtcNow;
+        eventItem.EstVisible = false; // Sera publié plus tard
+
+        await _context.SaveChangesAsync();
+        _logger.LogInformation($"Événement {eventId} validé par admin");
+
+        return await GetEventByIdAsync(eventId);
+    }
+
+    public async Task<EventResponseDto?> RejectEventAsync(int eventId, string reason)
+    {
+        var eventItem = await _context.Events.FindAsync(eventId);
+        if (eventItem == null) return null;
+
+        eventItem.Statut = EventStatus.Rejete;
+        eventItem.DateValidation = DateTime.UtcNow;
+        eventItem.MotifRejet = reason;
+
+        await _context.SaveChangesAsync();
+        _logger.LogInformation($"Événement {eventId} rejeté: {reason}");
+
+        return await GetEventByIdAsync(eventId);
+    }
+
+    // ===== MODIFICATION =====
+
+    public async Task<EventResponseDto?> UpdateEventAsync(int id, UpdateEventRequestDto dto)
+    {
+        var eventItem = await _context.Events.FindAsync(id);
+        if (eventItem == null) return null;
+
+        // Mise à jour des champs si fournis
+        if (!string.IsNullOrWhiteSpace(dto.Titre))
+            eventItem.Titre = dto.Titre;
+
+        if (dto.Description != null)
+            eventItem.Description = dto.Description;
+
+        if (dto.DateDebut.HasValue)
+            eventItem.DateDebut = dto.DateDebut.Value;
+
+        if (dto.DateFin.HasValue)
+            eventItem.DateFin = dto.DateFin;
+
+        if (!string.IsNullOrWhiteSpace(dto.Lieu))
+            eventItem.Lieu = dto.Lieu;
+
+        if (!string.IsNullOrWhiteSpace(dto.AdresseExacte))
+            eventItem.AdresseExacte = dto.AdresseExacte;
+
+        if (dto.NombrePlacesMax.HasValue)
+            eventItem.NombrePlacesMax = dto.NombrePlacesMax.Value;
+
+        if (!string.IsNullOrWhiteSpace(dto.Statut))
+            eventItem.Statut = dto.Statut;
+
+        if (dto.Categorie != null)
+            eventItem.Categorie = dto.Categorie;
+
+        if (!string.IsNullOrWhiteSpace(dto.ImageUrl))
+            eventItem.ImageUrl = dto.ImageUrl;
+
+        await _context.SaveChangesAsync();
+        _logger.LogInformation($"Événement {id} modifié par admin");
+
+        return await GetEventByIdAsync(id);
+    }
+
+    public async Task<bool> DeleteEventAsync(int id)
+    {
+        var eventItem = await _context.Events.FindAsync(id);
+        if (eventItem == null) return false;
+
+        _context.Events.Remove(eventItem);
+        await _context.SaveChangesAsync();
+        _logger.LogInformation($"Événement {id} supprimé par admin");
+
+        return true;
+    }
+
+    // ===== STATISTIQUES =====
+
+    public async Task<object> GetDashboardStatsAsync()
+    {
+        var totalEvents = await _context.Events.CountAsync();
+        var pendingEvents = await _context.Events.CountAsync(e => e.Statut == EventStatus.EnAttente);
+        var publishedEvents = await _context.Events.CountAsync(e => e.Statut == EventStatus.Publie);
+        var totalComments = await _context.Comments.CountAsync();
+        var totalFavorites = await _context.Favorites.CountAsync();
+
+        return new
+        {
+            totalEvents,
+            pendingEvents,
+            publishedEvents,
+            totalComments,
+            totalFavorites
+        };
+    }
+}

@@ -1,0 +1,45 @@
+version: '3.8'
+
+networks:
+  microservices-network:
+    driver: bridge
+
+services:
+  eventhandler-db:
+    image: postgres:15-alpine
+    container_name: eventhandler-db
+    environment:
+      POSTGRES_USER: eventuser
+      POSTGRES_PASSWORD: eventpass
+      POSTGRES_DB: EventhandlerDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - eventhandler_postgres_data:/var/lib/postgresql/data
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventuser -d EventhandlerDb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  eventhandler-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eventhandler-api
+    depends_on:
+      eventhandler-db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5138
+      - ConnectionStrings__DefaultConnection=Host=eventhandler-db;Port=5432;Database=EventhandlerDb;Username=eventuser;Password=eventpass;
+    ports:
+      - "5138:5138"
+    networks:
+      - microservices-network
+
+volumes:
+  eventhandler_postgres_data:
