@@ -34,7 +34,7 @@ services:
         condition: service_healthy
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://+:5138
+      - ASPNETCORE_URLS=http://*:5138
       - ConnectionStrings__DefaultConnection=Host=eventhandler-db;Port=5432;Database=EventhandlerDb;Username=eventuser;Password=eventpass;
     ports:
       - "5138:5138"

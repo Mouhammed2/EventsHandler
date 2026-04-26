@@ -1,19 +1,29 @@
 ﻿using Eventhandler.Data;
+using Eventhandler.Features.Client.Services;
+using Eventhandler.Middleware;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+// Services
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
-// Configuration PostgreSQL
+// Database
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
-builder.Services.AddScoped<Eventhandler.Features.Client.Services.IClientEventService,
-    Eventhandler.Features.Client.Services.ClientEventService>();
+// Client Services
+builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IFavoriteService, FavoriteService>();
+builder.Services.AddScoped<ICommentService, CommentService>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
+builder.Services.AddScoped<IUserProfileService, UserProfileService>();
+builder.Services.AddHttpContextAccessor();
 
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
@@ -22,34 +32,33 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
+
 var app = builder.Build();
 
-// ** AJOUTEZ CECI POUR CRÉER LA BASE AUTOMATIQUEMENT **
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    try
-    {
-        // Force la création de la base de données
-        dbContext.Database.EnsureCreated();
-        Console.WriteLine("Base de données PostgreSQL créée avec succès!");
-
-        // Appliquer les migrations si nécessaire
-        // dbContext.Database.Migrate();
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Erreur: {ex.Message}");
-    }
-}
-
+// Pipeline
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
+app.UseUserContext();
 app.UseCors("AllowReact");
 app.UseHttpsRedirection();
 app.MapControllers();
 
+// Database
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.EnsureCreated();
+}
 app.Run();

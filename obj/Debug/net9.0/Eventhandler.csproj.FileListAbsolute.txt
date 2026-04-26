@@ -128,6 +128,7 @@ C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhand
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.csproj.CoreCompileInputs.cache
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.sourcelink.json
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
@@ -136,11 +137,11 @@ C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\staticweb
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\staticwebassets.build.json.cache
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\staticwebassets.development.json
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\staticwebassets.build.endpoints.json
-C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\swae.build.ex.cache
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhan.754140C3.Up2Date
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.dll
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\refint\Eventhandler.dll
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.pdb
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\Eventhandler.genruntimeconfig.cache
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\ref\Eventhandler.dll
+C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\swae.build.ex.cache
 C:\Users\ahmed\source\repos\Eventhandler\Eventhandler\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

@@ -1,27 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Eventhandler.Models.Entities;
+﻿namespace Eventhandler.Models.Entities;
 
 public class Company
 {
-    [Key]
     public int Id { get; set; }
-
-    [Required]
-    [MaxLength(255)]
     public string Name { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string? Phone { get; set; }  // ← Changé: Phone au lieu de PhoneNumber
+    public string? LogoUrl { get; set; }
+    public bool IsActive { get; set; } = true;  // ← Changé: IsActive au lieu de IsVerified
+    public DateTime CreatedAt { get; set; }
 
-    [MaxLength(255)]
-    [EmailAddress]
-    public string? Email { get; set; }
-
-    [MaxLength(50)]
-    public string? Phone { get; set; }
-
-    public bool IsActive { get; set; } = true;
-
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    // Propriétés de navigation
-    public virtual ICollection<Event>? Events { get; set; }
+    // Navigation properties
+    public ICollection<Event> Events { get; set; } = new List<Event>();
 }
