@@ -1,15 +1,59 @@
-﻿namespace Eventhandler.Models.Entities;
+﻿// Models/Entities/Company.cs
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Eventhandler.Models.Entities;
 
 public class Company
 {
-    public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string? Phone { get; set; }  // ← Changé: Phone au lieu de PhoneNumber
-    public string? LogoUrl { get; set; }
-    public bool IsActive { get; set; } = true;  // ← Changé: IsActive au lieu de IsVerified
-    public DateTime CreatedAt { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public string Id { get; set; } = string.Empty;  // ← string, pas int
 
-    // Navigation properties
-    public ICollection<Event> Events { get; set; } = new List<Event>();
+    [Required]
+    [MaxLength(255)]
+    public string Name { get; set; } = string.Empty;
+
+    [MaxLength(14)]
+    public string? Siret { get; set; }
+
+    [MaxLength(20)]
+    public string? VatNumber { get; set; }
+
+    [MaxLength(255)]
+    [EmailAddress]
+    public string? Email { get; set; }
+
+    [MaxLength(50)]
+    [Phone]
+    public string? Phone { get; set; }
+
+    [MaxLength(500)]
+    public string? Address { get; set; }
+
+    [MaxLength(100)]
+    public string? City { get; set; }
+
+    [MaxLength(20)]
+    public string? PostalCode { get; set; }
+
+    [MaxLength(100)]
+    public string? Country { get; set; }
+
+    [MaxLength(255)]
+    public string? Website { get; set; }
+
+    [MaxLength(500)]
+    public string? LogoUrl { get; set; }
+
+    [MaxLength(2000)]
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public DateTime? UpdatedAt { get; set; }
+
+    public virtual ICollection<Event> Events { get; set; } = new List<Event>();
 }

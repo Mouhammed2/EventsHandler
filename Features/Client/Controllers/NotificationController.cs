@@ -21,7 +21,7 @@ public class NotificationController : ControllerBase
 
     [HttpGet("user/{userId}")]
     public async Task<ActionResult<ApiResponseDto<List<NotificationDto>>>> GetUserNotifications(
-        int userId,
+        string userId,
         [FromQuery] bool? isRead = null,
         [FromQuery] int? page = null,
         [FromQuery] int? pageSize = null)
@@ -39,7 +39,7 @@ public class NotificationController : ControllerBase
     }
 
     [HttpGet("user/{userId}/unread-count")]
-    public async Task<ActionResult<ApiResponseDto<int>>> GetUnreadCount(int userId)
+    public async Task<ActionResult<ApiResponseDto<int>>> GetUnreadCount(string userId)  // ✅ string userId
     {
         try
         {
@@ -54,7 +54,7 @@ public class NotificationController : ControllerBase
     }
 
     [HttpPut("{notificationId}/read")]
-    public async Task<ActionResult<ApiResponseDto<bool>>> MarkAsRead(int notificationId, [FromQuery] int userId)
+    public async Task<ActionResult<ApiResponseDto<bool>>> MarkAsRead(int notificationId, [FromQuery] string userId)  // ✅ string userId
     {
         try
         {
@@ -69,7 +69,7 @@ public class NotificationController : ControllerBase
     }
 
     [HttpPut("user/{userId}/read-all")]
-    public async Task<ActionResult<ApiResponseDto<bool>>> MarkAllAsRead(int userId)
+    public async Task<ActionResult<ApiResponseDto<bool>>> MarkAllAsRead(string userId)  // ✅ string userId
     {
         try
         {

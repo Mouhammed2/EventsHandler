@@ -5,9 +5,9 @@ namespace Eventhandler.Features.Client.Services;
 
 public interface IFavoriteService
 {
-   
- Task<FavoriteResponseDto> ToggleFavoriteAsync(int eventId, int userId);
-    Task<bool> IsFavoriteAsync(int eventId, int userId);
-    Task<List<EventResponseDto>> GetUserFavoritesAsync(int userId, int? page = null, int? pageSize = null);
+
+    Task<FavoriteResponseDto> ToggleFavoriteAsync(int eventId, string userId);  
+    Task<bool> IsFavoriteAsync(int eventId, string userId);  
+    Task<List<EventResponseDto>> GetUserFavoritesAsync(string userId, int? page = null, int? pageSize = null);  
     Task<int> GetFavoritesCountAsync(int eventId);
 }

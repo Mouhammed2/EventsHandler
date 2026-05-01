@@ -17,78 +17,133 @@ public class FavoriteService : IFavoriteService
         _logger = logger;
     }
 
-    public async Task<FavoriteResponseDto> ToggleFavoriteAsync(int eventId, int userId)
+    // ✅ Signature correcte : (int eventId, string userId)
+    public async Task<FavoriteResponseDto> ToggleFavoriteAsync(int eventId, string userId)
     {
-        var existingFavorite = await _context.Favorites
-            .FirstOrDefaultAsync(f => f.EventId == eventId && f.UserId == userId.ToString());  // ← Convertir
+        try
+        {
+            var eventExists = await _context.Events.AnyAsync(e => e.Id == eventId);
+            if (!eventExists)
+                throw new KeyNotFoundException($"Événement {eventId} non trouvé");
 
-        if (existingFavorite != null)
-        {
-            _context.Favorites.Remove(existingFavorite);
-            await _context.SaveChangesAsync();
-            return new FavoriteResponseDto { IsFavorite = false, Message = "Retiré des favoris" };
-        }
-        else
-        {
-            var favorite = new Favorite
+            var existingFavorite = await _context.Favorites
+                .FirstOrDefaultAsync(f => f.EventId == eventId && f.UserId == userId);
+
+            if (existingFavorite != null)
             {
-                EventId = eventId,
-                UserId = userId.ToString(),  // ← Convertir
-                UserType = "CLIENT",
-                CreatedAt = DateTime.UtcNow
-            };
-            _context.Favorites.Add(favorite);
-            await _context.SaveChangesAsync();
-            return new FavoriteResponseDto { IsFavorite = true, Message = "Ajouté aux favoris" };
+                _context.Favorites.Remove(existingFavorite);
+                await _context.SaveChangesAsync();
+
+                var favoritesCount = await _context.Favorites.CountAsync(f => f.EventId == eventId);
+
+                return new FavoriteResponseDto
+                {
+                    IsFavorite = false,
+                    FavoritesCount = favoritesCount,
+                    Message = "Retiré des favoris"
+                };
+            }
+            else
+            {
+                var favorite = new Favorite
+                {
+                    EventId = eventId,
+                    UserId = userId,
+                    UserType = "CLIENT",
+                    CreatedAt = DateTime.UtcNow
+                };
+                _context.Favorites.Add(favorite);
+                await _context.SaveChangesAsync();
+
+                var favoritesCount = await _context.Favorites.CountAsync(f => f.EventId == eventId);
+
+                return new FavoriteResponseDto
+                {
+                    IsFavorite = true,
+                    FavoritesCount = favoritesCount,
+                    Message = "Ajouté aux favoris"
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors du toggle favorite");
+            throw;
         }
     }
 
-    public async Task<bool> IsFavoriteAsync(int eventId, int userId)
+    // ✅ Signature correcte : (int eventId, string userId)
+    public async Task<bool> IsFavoriteAsync(int eventId, string userId)
     {
-        return await _context.Favorites
-            .AnyAsync(f => f.EventId == eventId && f.UserId == userId.ToString());  // ← Convertir
+        try
+        {
+            return await _context.Favorites
+                .AnyAsync(f => f.EventId == eventId && f.UserId == userId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors de la vérification favorite");
+            throw;
+        }
     }
 
-    public async Task<List<EventResponseDto>> GetUserFavoritesAsync(int userId, int? page = null, int? pageSize = null)
+    // ✅ Signature correcte : (string userId, int? page, int? pageSize)
+    public async Task<List<EventResponseDto>> GetUserFavoritesAsync(string userId, int? page = null, int? pageSize = null)
     {
-        var query = _context.Favorites
-            .Include(f => f.Event)
-                .ThenInclude(e => e.Company)
-            .Where(f => f.UserId == userId.ToString())  // ← Convertir
-            .OrderByDescending(f => f.CreatedAt)
-            .Select(f => f.Event);
-
-        if (page.HasValue && pageSize.HasValue)
+        try
         {
-            query = query.Skip((page.Value - 1) * pageSize.Value).Take(pageSize.Value);
+            var query = _context.Favorites
+                .Include(f => f.Event)
+                    .ThenInclude(e => e.Company)
+                .Where(f => f.UserId == userId)
+                .OrderByDescending(f => f.CreatedAt)
+                .Select(f => f.Event);
+
+            if (page.HasValue && pageSize.HasValue && page.Value > 0 && pageSize.Value > 0)
+            {
+                query = query.Skip((page.Value - 1) * pageSize.Value).Take(pageSize.Value);
+            }
+
+            var events = await query.ToListAsync();
+
+            return events.Select(e => new EventResponseDto
+            {
+                Id = e.Id,
+                Title = e.Title,
+                Description = e.Description ?? string.Empty,
+                Category = e.Category ?? string.Empty,
+                StartDate = e.EventDate,
+                EndDate = e.EndDate ?? e.EventDate,
+                Address = e.ExactAddress ?? e.Location ?? string.Empty,
+                City = e.Location ?? string.Empty,
+                Country = null,
+                Latitude = e.Latitude.HasValue ? (double)e.Latitude.Value : (double?)null,
+                Longitude = e.Longitude.HasValue ? (double)e.Longitude.Value : (double?)null,
+                ImageUrl = e.ImageUrl,
+                Price = e.Price,
+                CompanyName = e.Company?.Name ?? "Unknown",
+                CommentsCount = e.Comments?.Count ?? 0,
+                FavoritesCount = e.FavoritesCount,
+                IsFavorite = true
+            }).ToList();
         }
-
-        var events = await query.ToListAsync();
-
-        return events.Select(e => new EventResponseDto
+        catch (Exception ex)
         {
-            Id = e.Id,
-            Title = e.Title,
-            Description = e.Description ?? string.Empty,
-            Category = e.Category ?? string.Empty,
-            StartDate = e.EventDate,
-            EndDate = e.EndDate ?? e.EventDate,
-            Address = e.ExactAddress ?? e.Location ?? string.Empty,
-            City = e.Location,
-            Country = null,
-            Latitude = e.Latitude.HasValue ? (double)e.Latitude.Value : null,
-            Longitude = e.Longitude.HasValue ? (double)e.Longitude.Value : null,
-            ImageUrl = e.ImageUrl,
-            Price = e.Price,
-            CompanyName = e.Company?.Name ?? "Unknown",
-            CommentsCount = e.Comments?.Count ?? 0,
-            FavoritesCount = e.FavoritesCount,
-            IsFavorite = true
-        }).ToList();
+            _logger.LogError(ex, "Erreur lors de la récupération des favoris");
+            throw;
+        }
     }
 
     public async Task<int> GetFavoritesCountAsync(int eventId)
     {
-        return await _context.Favorites.CountAsync(f => f.EventId == eventId);
+        try
+        {
+            return await _context.Favorites.CountAsync(f => f.EventId == eventId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erreur lors du comptage des favoris");
+            throw;
+        }
     }
 }

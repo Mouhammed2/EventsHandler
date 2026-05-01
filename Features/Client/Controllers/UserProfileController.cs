@@ -120,6 +120,22 @@ public class UserProfileController : ControllerBase
         }
     }
 
+
+
+    [HttpGet("ping")]
+    public IActionResult Ping()
+    {
+        return Ok(new
+        {
+            message = "Pong",
+            headers = Request.Headers.Keys,
+            userId = Request.Headers["X-User-Id"].ToString()
+        });
+    }
+
+
+
+
     // ✅ Mettre à jour son propre profil
     [HttpPut]
     public async Task<ActionResult<ApiResponseDto<UserProfileDto>>> UpdateMyProfile([FromBody] UpdateProfileDto dto)

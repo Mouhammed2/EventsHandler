@@ -19,13 +19,23 @@ public class FavoriteController : ControllerBase
         _logger = logger;
     }
 
-    [HttpPost("{eventId}/toggle")]
-    public async Task<ActionResult<ApiResponseDto<FavoriteResponseDto>>> ToggleFavorite(int eventId, [FromQuery] int userId)
+    // ✅ Changé : eventId et userId en paramètres de query
+    [HttpPost("toggle")]
+    public async Task<ActionResult<ApiResponseDto<FavoriteResponseDto>>> ToggleFavorite(
+        [FromQuery] int eventId,
+        [FromQuery] string userId)
     {
         try
         {
+            if (string.IsNullOrEmpty(userId))
+                return BadRequest(ApiResponseDto<FavoriteResponseDto>.Fail("UserId est requis"));
+
             var result = await _favoriteService.ToggleFavoriteAsync(eventId, userId);
             return Ok(ApiResponseDto<FavoriteResponseDto>.Ok(result, result.Message));
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(ApiResponseDto<FavoriteResponseDto>.Fail(ex.Message));
         }
         catch (Exception ex)
         {
@@ -34,11 +44,16 @@ public class FavoriteController : ControllerBase
         }
     }
 
-    [HttpGet("{eventId}/status")]
-    public async Task<ActionResult<ApiResponseDto<bool>>> IsFavorite(int eventId, [FromQuery] int userId)
+    [HttpGet("status")]
+    public async Task<ActionResult<ApiResponseDto<bool>>> IsFavorite(
+        [FromQuery] int eventId,
+        [FromQuery] string userId)
     {
         try
         {
+            if (string.IsNullOrEmpty(userId))
+                return BadRequest(ApiResponseDto<bool>.Fail("UserId est requis"));
+
             var result = await _favoriteService.IsFavoriteAsync(eventId, userId);
             return Ok(ApiResponseDto<bool>.Ok(result, result ? "Favori" : "Non favori"));
         }
@@ -51,12 +66,15 @@ public class FavoriteController : ControllerBase
 
     [HttpGet("user/{userId}")]
     public async Task<ActionResult<ApiResponseDto<List<EventResponseDto>>>> GetUserFavorites(
-        int userId,
+        string userId,
         [FromQuery] int? page = null,
         [FromQuery] int? pageSize = null)
     {
         try
         {
+            if (string.IsNullOrEmpty(userId))
+                return BadRequest(ApiResponseDto<List<EventResponseDto>>.Fail("UserId est requis"));
+
             var result = await _favoriteService.GetUserFavoritesAsync(userId, page, pageSize);
             return Ok(ApiResponseDto<List<EventResponseDto>>.Ok(result, "Favoris récupérés"));
         }

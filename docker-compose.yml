@@ -3,7 +3,7 @@ version: '3.8'
 networks:
   microservices-network:
     external: true
-    name: authgetway-pfa-4year_microservices-network  # ← réseau Auth existant
+    name: authgetway-pfa-4year_microservices-network  
 
 services:
   eventhandler-db:

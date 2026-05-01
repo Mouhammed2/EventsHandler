@@ -14,7 +14,7 @@
       },
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -43,7 +43,7 @@
       },
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
@@ -99,7 +99,7 @@
   {
     "ContainingType": "Eventhandler.Features.Client.Controllers.FavoriteController",
     "Method": "IsFavorite",
-    "RelativePath": "api/client/favorites/{eventId}/status",
+    "RelativePath": "api/client/favorites/status",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -107,11 +107,11 @@
       {
         "Name": "eventId",
         "Type": "System.Int32",
-        "IsRequired": true
+        "IsRequired": false
       },
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -128,7 +128,7 @@
   {
     "ContainingType": "Eventhandler.Features.Client.Controllers.FavoriteController",
     "Method": "ToggleFavorite",
-    "RelativePath": "api/client/favorites/{eventId}/toggle",
+    "RelativePath": "api/client/favorites/toggle",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -136,11 +136,11 @@
       {
         "Name": "eventId",
         "Type": "System.Int32",
-        "IsRequired": true
+        "IsRequired": false
       },
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -164,7 +164,7 @@
     "Parameters": [
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       },
       {
@@ -203,7 +203,7 @@
       },
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -227,7 +227,7 @@
     "Parameters": [
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       },
       {
@@ -266,7 +266,7 @@
     "Parameters": [
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -290,13 +290,84 @@
     "Parameters": [
       {
         "Name": "userId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
         "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyEventController",
+    "Method": "CreateEvent",
+    "RelativePath": "api/company/events",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Eventhandler.Features.Company.DTOs.CreateEventDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[Eventhandler.Features.Company.DTOs.CompanyEventResponseDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyEventController",
+    "Method": "GetMyEvents",
+    "RelativePath": "api/company/events",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[System.Collections.Generic.List\u00601[[Eventhandler.Features.Company.DTOs.CompanyEventResponseDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyEventController",
+    "Method": "UpdateEvent",
+    "RelativePath": "api/company/events/{eventId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "eventId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Eventhandler.Features.Company.DTOs.UpdateEventDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[Eventhandler.Features.Company.DTOs.CompanyEventResponseDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "application/json"
         ],
@@ -427,6 +498,90 @@
     ]
   },
   {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyProfileController",
+    "Method": "GetMyProfile",
+    "RelativePath": "api/event/CompanyProfile",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[Eventhandler.Features.Company.DTOs.CompanyProfileDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyProfileController",
+    "Method": "UpdateMyProfile",
+    "RelativePath": "api/event/CompanyProfile",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Eventhandler.Features.Company.DTOs.UpdateCompanyProfileDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[Eventhandler.Features.Company.DTOs.CompanyProfileDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyProfileController",
+    "Method": "CompleteMyProfile",
+    "RelativePath": "api/event/CompanyProfile/complete",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Eventhandler.Features.Company.DTOs.CompleteCompanyProfileDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[Eventhandler.Features.Company.DTOs.CompanyProfileDto, Eventhandler, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Company.Controllers.CompanyProfileController",
+    "Method": "ProfileExists",
+    "RelativePath": "api/event/CompanyProfile/exists",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Eventhandler.Models.Shared.ApiResponseDto\u00601[[System.Boolean, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "DebugController",
     "Method": "GetHeaders",
     "RelativePath": "api/event/headers",
@@ -548,5 +703,15 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "Eventhandler.Features.Client.Controllers.UserProfileController",
+    "Method": "Ping",
+    "RelativePath": "api/profile/ping",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

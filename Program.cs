@@ -1,6 +1,8 @@
 ﻿using Eventhandler.Data;
 using Eventhandler.Features.Client.Services;
+using Eventhandler.Features.Company.Services;
 using Eventhandler.Middleware;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +24,11 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IUserProfileService, UserProfileService>();
 builder.Services.AddHttpContextAccessor();
 
-// CORS — une seule politique
+//company services
+builder.Services.AddScoped<ICompanyProfileService, CompanyProfileService>();
+builder.Services.AddScoped<ICompanyEventService, CompanyEventService>();
+
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
@@ -33,33 +39,21 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// ✅ Ordre correct du pipeline
+// Pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// 1. CORS en premier
 app.UseCors("AllowReact");
-
-// 2. HTTPS
-app.UseHttpsRedirection();
-
-// 3. Lit les headers X-User-Id / X-User-Role
-app.UseUserContext();
-
-// 4. Vérifie si le profil existe en BDD
-app.UseProfileVerification();
-
-// 5. Controllers
+//app.UseHttpsRedirection();
+app.UseUserContext();        
+app.UseProfileVerification(); 
 app.MapControllers();
 
-// Migration / création BDD
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    dbContext.Database.EnsureCreated();
-}
+app.Urls.Add("http://0.0.0.0:5138");
+
+
 
 app.Run();

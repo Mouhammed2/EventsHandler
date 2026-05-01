@@ -10,7 +10,12 @@ public class EventDetailDto : EventResponseDto
 public class CommentDto
 {
     public int Id { get; set; }
-    public string UserName { get; set; } = string.Empty;
+    public int EventId { get; set; }
+    public string UserId { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
+    public int? Rating { get; set; }
     public DateTime CreatedAt { get; set; }
+    public string UserName { get; set; } = string.Empty; // Optionnel: nom de l'utilisateur
+    public string? UserAvatar { get; set; } // Optionnel
+
 }

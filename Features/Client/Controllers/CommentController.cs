@@ -22,13 +22,16 @@ public class CommentController : ControllerBase
     [HttpPost("event/{eventId}")]
     public async Task<ActionResult<ApiResponseDto<CommentDto>>> AddComment(
         int eventId,
-        [FromQuery] int userId,
+        [FromQuery] string userId,  // ✅ Changé de int à string
         [FromBody] CreateCommentDto dto)
     {
         try
         {
             if (string.IsNullOrWhiteSpace(dto.Content))
                 return BadRequest(ApiResponseDto<CommentDto>.Fail("Le commentaire ne peut pas être vide"));
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return BadRequest(ApiResponseDto<CommentDto>.Fail("UserId est requis"));
 
             var result = await _commentService.AddCommentAsync(eventId, userId, dto);
             return Ok(ApiResponseDto<CommentDto>.Ok(result, "Commentaire ajouté"));
@@ -63,10 +66,13 @@ public class CommentController : ControllerBase
     }
 
     [HttpDelete("{commentId}")]
-    public async Task<ActionResult<ApiResponseDto<bool>>> DeleteComment(int commentId, [FromQuery] int userId)
+    public async Task<ActionResult<ApiResponseDto<bool>>> DeleteComment(int commentId, [FromQuery] string userId)  // ✅ Changé de int à string
     {
         try
         {
+            if (string.IsNullOrWhiteSpace(userId))
+                return BadRequest(ApiResponseDto<bool>.Fail("UserId est requis"));
+
             var result = await _commentService.DeleteCommentAsync(commentId, userId);
             if (!result)
                 return NotFound(ApiResponseDto<bool>.Fail("Commentaire non trouvé"));

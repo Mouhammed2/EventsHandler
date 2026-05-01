@@ -17,10 +17,10 @@ public class NotificationService : INotificationService
         _logger = logger;
     }
 
-    public async Task<List<NotificationDto>> GetUserNotificationsAsync(int userId, bool? isRead = null, int? page = null, int? pageSize = null)
+    public async Task<List<NotificationDto>> GetUserNotificationsAsync(string userId, bool? isRead = null, int? page = null, int? pageSize = null)  // ✅ string userId
     {
         var query = _context.Notifications
-            .Where(n => n.UserId == userId.ToString())
+            .Where(n => n.UserId == userId)
             .OrderByDescending(n => n.CreatedAt)
             .Select(n => new NotificationDto
             {
@@ -43,16 +43,16 @@ public class NotificationService : INotificationService
         return await query.ToListAsync();
     }
 
-    public async Task<int> GetUnreadCountAsync(int userId)
+    public async Task<int> GetUnreadCountAsync(string userId)  // ✅ string userId
     {
         return await _context.Notifications
-            .CountAsync(n => n.UserId == userId.ToString() && !n.IsRead);
+            .CountAsync(n => n.UserId == userId && !n.IsRead);
     }
 
-    public async Task MarkAsReadAsync(int notificationId, int userId)
+    public async Task MarkAsReadAsync(int notificationId, string userId)  // ✅ string userId
     {
         var notification = await _context.Notifications
-            .FirstOrDefaultAsync(n => n.Id == notificationId && n.UserId == userId.ToString());
+            .FirstOrDefaultAsync(n => n.Id == notificationId && n.UserId == userId);
 
         if (notification != null)
         {
@@ -61,10 +61,10 @@ public class NotificationService : INotificationService
         }
     }
 
-    public async Task MarkAllAsReadAsync(int userId)
+    public async Task MarkAllAsReadAsync(string userId)  // ✅ string userId
     {
         var notifications = await _context.Notifications
-            .Where(n => n.UserId == userId.ToString() && !n.IsRead)
+            .Where(n => n.UserId == userId && !n.IsRead)
             .ToListAsync();
 
         foreach (var notification in notifications)
@@ -75,11 +75,11 @@ public class NotificationService : INotificationService
         await _context.SaveChangesAsync();
     }
 
-    public async Task<NotificationDto> CreateNotificationAsync(int userId, string title, string message, string type)
+    public async Task<NotificationDto> CreateNotificationAsync(string userId, string title, string message, string type)  // ✅ string userId
     {
         var notification = new Notification
         {
-            UserId = userId.ToString(),
+            UserId = userId,
             UserType = "CLIENT",
             Type = type,
             Title = title,

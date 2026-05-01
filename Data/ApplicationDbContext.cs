@@ -26,14 +26,25 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Company>(entity =>
         {
             entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id).HasMaxLength(255).ValueGeneratedNever();
             entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
+            entity.Property(e => e.Siret).HasMaxLength(14);
+            entity.Property(e => e.VatNumber).HasMaxLength(20);
             entity.Property(e => e.Email).HasMaxLength(255);
             entity.Property(e => e.Phone).HasMaxLength(50);
+            entity.Property(e => e.Address).HasMaxLength(500);
+            entity.Property(e => e.City).HasMaxLength(100);
+            entity.Property(e => e.PostalCode).HasMaxLength(20);
+            entity.Property(e => e.Country).HasMaxLength(100);
+            entity.Property(e => e.Website).HasMaxLength(255);
+            entity.Property(e => e.LogoUrl).HasMaxLength(500);
+            entity.Property(e => e.Description).HasMaxLength(2000);
             entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+            entity.Property(e => e.UpdatedAt);
 
-            entity.HasIndex(e => e.IsActive);
             entity.HasIndex(e => e.Name);
+            entity.HasIndex(e => e.Email);
         });
 
         // ===== CONFIGURATION EVENT =====
@@ -41,27 +52,31 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.Title).HasColumnName("Title").IsRequired().HasMaxLength(255);
-            entity.Property(e => e.Description).HasColumnName("Description").HasMaxLength(2000);
-            entity.Property(e => e.EventDate).HasColumnName("EventDate").IsRequired();
-            entity.Property(e => e.EndDate).HasColumnName("EndDate");
-            entity.Property(e => e.Location).HasColumnName("Location").HasMaxLength(500);
-            entity.Property(e => e.ExactAddress).HasColumnName("ExactAddress").HasMaxLength(500);
-            entity.Property(e => e.Latitude).HasColumnName("Latitude").HasColumnType("decimal(10,8)");
-            entity.Property(e => e.Longitude).HasColumnName("Longitude").HasColumnType("decimal(11,8)");
-            entity.Property(e => e.MaxParticipants).HasColumnName("MaxParticipants").IsRequired();
-            entity.Property(e => e.CurrentParticipants).HasColumnName("CurrentParticipants").IsRequired();
-            entity.Property(e => e.Price).HasColumnName("Price").HasColumnType("decimal(10,2)");
-            entity.Property(e => e.CompanyId).HasColumnName("CompanyId").IsRequired();
-            entity.Property(e => e.Category).HasColumnName("Category").HasMaxLength(100);
-            entity.Property(e => e.ImageUrl).HasColumnName("ImageUrl").HasMaxLength(500);
-            entity.Property(e => e.Status).HasColumnName("Status").HasDefaultValue("PENDING");
-            entity.Property(e => e.CreatedAt).HasColumnName("CreatedAt").HasDefaultValueSql("CURRENT_TIMESTAMP");
-            entity.Property(e => e.ValidatedAt).HasColumnName("ValidatedAt");
-            entity.Property(e => e.ValidatedBy).HasColumnName("ValidatedBy").HasMaxLength(255);
-            entity.Property(e => e.RejectionReason).HasColumnName("RejectionReason");
-            entity.Property(e => e.IsVisible).HasColumnName("IsVisible").HasDefaultValue(true);
-            entity.Property(e => e.FavoritesCount).HasColumnName("FavoritesCount").HasDefaultValue(0);
+            entity.Property(e => e.Title).IsRequired().HasMaxLength(255);
+            entity.Property(e => e.Description).HasMaxLength(2000);
+            entity.Property(e => e.EventDate).IsRequired();
+            entity.Property(e => e.EndDate);
+            entity.Property(e => e.Location).HasMaxLength(300);
+            entity.Property(e => e.ExactAddress).HasMaxLength(500);
+            entity.Property(e => e.Latitude).HasColumnType("decimal(10,8)");
+            entity.Property(e => e.Longitude).HasColumnType("decimal(11,8)");
+            entity.Property(e => e.MaxParticipants).HasDefaultValue(100);
+            entity.Property(e => e.CurrentParticipants).HasDefaultValue(0);
+            entity.Property(e => e.Price).HasColumnType("decimal(10,2)");
+
+            // CompanyId en string
+            entity.Property(e => e.CompanyId).IsRequired().HasMaxLength(255);
+
+            entity.Property(e => e.Category).HasMaxLength(100);
+            entity.Property(e => e.ImageUrl).HasMaxLength(500);
+            entity.Property(e => e.Status).HasDefaultValue("PENDING").HasMaxLength(50);
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+            entity.Property(e => e.ValidatedAt);
+            entity.Property(e => e.ValidatedBy).HasMaxLength(255);
+            entity.Property(e => e.RejectionReason).HasMaxLength(500);
+            entity.Property(e => e.IsVisible).HasDefaultValue(false);
+            entity.Property(e => e.FavoritesCount).HasDefaultValue(0);
+            entity.Property(e => e.UpdatedAt);
 
             // Relations
             entity.HasOne(e => e.Company)
@@ -70,11 +85,11 @@ public class ApplicationDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Index
+            entity.HasIndex(e => e.CompanyId);
             entity.HasIndex(e => e.Status);
             entity.HasIndex(e => e.EventDate);
-            entity.HasIndex(e => e.CompanyId);
             entity.HasIndex(e => e.Category);
-            entity.HasIndex(e => new { e.Latitude, e.Longitude });
+            entity.HasIndex(e => e.IsVisible);
         });
 
         // ===== CONFIGURATION COMMENT =====
@@ -90,13 +105,11 @@ public class ApplicationDbContext : DbContext
             entity.Property(c => c.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
             entity.Property(c => c.IsDeleted).HasDefaultValue(false);
 
-            // Relations
             entity.HasOne(c => c.Event)
                 .WithMany(e => e.Comments)
                 .HasForeignKey(c => c.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Index
             entity.HasIndex(c => c.EventId);
             entity.HasIndex(c => c.UserId);
             entity.HasIndex(c => c.CreatedAt);
@@ -112,16 +125,12 @@ public class ApplicationDbContext : DbContext
             entity.Property(f => f.UserType).HasDefaultValue("CLIENT").HasMaxLength(50);
             entity.Property(f => f.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-            // Relations
             entity.HasOne(f => f.Event)
                 .WithMany(e => e.Favorites)
                 .HasForeignKey(f => f.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Contrainte d'unicité (un utilisateur ne peut pas favoriser 2x le même événement)
             entity.HasIndex(f => new { f.EventId, f.UserId }).IsUnique();
-
-            // Index
             entity.HasIndex(f => f.UserId);
         });
 
@@ -132,7 +141,7 @@ public class ApplicationDbContext : DbContext
 
             entity.Property(n => n.UserId).IsRequired().HasMaxLength(255);
             entity.Property(n => n.UserType).HasDefaultValue("CLIENT").HasMaxLength(50);
-            entity.Property(n => n.Type).IsRequired().HasMaxLength(50);
+            entity.Property(n => n.Type).HasMaxLength(50);
             entity.Property(n => n.Title).IsRequired().HasMaxLength(255);
             entity.Property(n => n.Content).IsRequired().HasMaxLength(2000);
             entity.Property(n => n.IsRead).HasDefaultValue(false);
@@ -141,11 +150,9 @@ public class ApplicationDbContext : DbContext
             entity.Property(n => n.ReferenceId);
             entity.Property(n => n.ReferenceType).HasMaxLength(50);
 
-            // Index
             entity.HasIndex(n => n.UserId);
             entity.HasIndex(n => n.IsRead);
             entity.HasIndex(n => n.CreatedAt);
-            entity.HasIndex(n => n.Type);
         });
 
         // ===== CONFIGURATION EVENTVALIDATION =====
@@ -154,20 +161,45 @@ public class ApplicationDbContext : DbContext
             entity.HasKey(ev => ev.Id);
 
             entity.Property(ev => ev.EventId).IsRequired();
+            entity.Property(ev => ev.Status).IsRequired().HasMaxLength(50).HasDefaultValue("PENDING");
+            entity.Property(ev => ev.Comments).HasMaxLength(1000);
             entity.Property(ev => ev.ValidatedBy).HasMaxLength(255);
             entity.Property(ev => ev.ValidationDate).HasDefaultValueSql("CURRENT_TIMESTAMP");
-            entity.Property(ev => ev.Comments).HasMaxLength(1000);
-            entity.Property(ev => ev.Status).HasDefaultValue("PENDING").HasMaxLength(50);
 
-            // Relations
             entity.HasOne(ev => ev.Event)
-                .WithMany(e => e.Validations)
+                .WithMany(e => e.EventValidations)
                 .HasForeignKey(ev => ev.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Index
             entity.HasIndex(ev => ev.EventId);
             entity.HasIndex(ev => ev.Status);
+        });
+
+        // ===== CONFIGURATION USERPROFILE =====
+        // ===== CONFIGURATION USERPROFILE =====
+        modelBuilder.Entity<UserProfile>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.UserId).IsRequired().HasMaxLength(255);
+            entity.Property(e => e.FirstName).HasMaxLength(100);
+            entity.Property(e => e.LastName).HasMaxLength(100);
+            entity.Property(e => e.PhoneNumber).HasMaxLength(50);
+            entity.Property(e => e.Address).HasMaxLength(500);
+            entity.Property(e => e.City).HasMaxLength(100);
+            entity.Property(e => e.Country).HasMaxLength(100);
+            entity.Property(e => e.BirthDate);
+
+            // ✅ Configuration correcte pour enum
+            entity.Property(e => e.Role)
+                .HasDefaultValue(UserRole.CLIENT)
+                .HasConversion<int>();  // Stocker l'enum comme int
+
+            entity.Property(e => e.ProfileCompleted).HasDefaultValue(false);
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+            entity.Property(e => e.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+            entity.HasIndex(e => e.UserId).IsUnique();
+            entity.HasIndex(e => e.Role);
         });
     }
 }
