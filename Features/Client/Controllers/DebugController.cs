@@ -1,5 +1,5 @@
 ﻿[ApiController]
-[Route("api/event")]
+[Route("api/eventhandler/debug")]
 public class DebugController : ControllerBase
 {
     [HttpGet("headers")]

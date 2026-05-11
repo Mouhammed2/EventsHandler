@@ -1,4 +1,5 @@
 ﻿using Eventhandler.Data;
+using Eventhandler.Features.Admin.Services;
 using Eventhandler.Features.Client.Services;
 using Eventhandler.Features.Company.Services;
 using Eventhandler.Middleware;
@@ -22,19 +23,29 @@ builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 builder.Services.AddScoped<ICommentService, CommentService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IUserProfileService, UserProfileService>();
+builder.Services.AddScoped<IUserPreferencesService, UserPreferencesService>();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CurrentUser>();
 
 //company services
 builder.Services.AddScoped<ICompanyProfileService, CompanyProfileService>();
 builder.Services.AddScoped<ICompanyEventService, CompanyEventService>();
 
+//admin services
+builder.Services.AddScoped<IAdminEventService, AdminEventService>();
+builder.Services.AddScoped<IAdminCompanyService, AdminCompanyService>();
+builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+builder.Services.AddScoped<IAdminUserService, AdminUserService>();
+builder.Services.AddScoped<IAdminNotificationService, AdminNotificationService>();
+
 // CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
               .AllowAnyHeader()
-              .AllowAnyMethod());
+              .AllowAnyMethod()
+              .AllowCredentials());
 });
 
 var app = builder.Build();
@@ -48,8 +59,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowReact");
 //app.UseHttpsRedirection();
-app.UseUserContext();        
-app.UseProfileVerification(); 
+app.UseMiddleware<UserContextMiddleware>();
 app.MapControllers();
 
 app.Urls.Add("http://0.0.0.0:5138");

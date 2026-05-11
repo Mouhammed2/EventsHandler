@@ -6,7 +6,7 @@ using Eventhandler.Features.Client.Services;
 namespace Eventhandler.Features.Client.Controllers;
 
 [ApiController]
-[Route("api/client/notifications")]
+[Route("api/eventhandler/client/notifications")]
 [Produces("application/json")]
 public class NotificationController : ControllerBase
 {

@@ -6,7 +6,7 @@ using Eventhandler.Features.Client.Services;
 namespace Eventhandler.Features.Client.Controllers;
 
 [ApiController]
-[Route("api/client/favorites")]
+[Route("api/eventhandler/client/favorites")]
 [Produces("application/json")]
 public class FavoriteController : ControllerBase
 {

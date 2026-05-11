@@ -2,27 +2,29 @@
 using Eventhandler.Models.Shared;
 using Eventhandler.Features.Company.DTOs;
 using Eventhandler.Features.Company.Services;
+using Eventhandler.Middleware;
 
 namespace Eventhandler.Features.Company.Controllers;
 
 [ApiController]
-[Route("api/company/events")]
+[Route("api/eventhandler/company/events")]
 [Produces("application/json")]
-public class CompanyEventController : ControllerBase  // ✅ Ajouter ControllerBase
+public class CompanyEventController : ControllerBase
 {
     private readonly ICompanyEventService _companyEventService;
     private readonly ILogger<CompanyEventController> _logger;
+    private readonly CurrentUser _currentUser;
 
-    public CompanyEventController(ICompanyEventService companyEventService, ILogger<CompanyEventController> logger)
+    public CompanyEventController(ICompanyEventService companyEventService, ILogger<CompanyEventController> logger, CurrentUser currentUser)
     {
         _companyEventService = companyEventService;
         _logger = logger;
+        _currentUser = currentUser;
     }
 
-    // Même pattern que le Client : lire le companyId depuis le header X-User-Id
-    private string GetCompanyIdFromHeader()
+    private string GetCompanyId()
     {
-        return Request.Headers["X-User-Id"].ToString();
+        return _currentUser.Id;
     }
 
     // ===== UC1 : AJOUTER ÉVÉNEMENT =====
@@ -32,7 +34,7 @@ public class CompanyEventController : ControllerBase  // ✅ Ajouter ControllerB
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = GetCompanyId();
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<CompanyEventResponseDto>.Fail("Non authentifié"));
@@ -63,7 +65,7 @@ public class CompanyEventController : ControllerBase  // ✅ Ajouter ControllerB
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = GetCompanyId();
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<List<CompanyEventResponseDto>>.Fail("Non authentifié"));
@@ -91,7 +93,7 @@ public class CompanyEventController : ControllerBase  // ✅ Ajouter ControllerB
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = GetCompanyId();
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<CompanyEventResponseDto>.Fail("Non authentifié"));

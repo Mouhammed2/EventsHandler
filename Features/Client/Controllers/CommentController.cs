@@ -6,7 +6,7 @@ using Eventhandler.Features.Client.Services;
 namespace Eventhandler.Features.Client.Controllers;
 
 [ApiController]
-[Route("api/client/comments")]
+[Route("api/eventhandler/client/comments")]
 [Produces("application/json")]
 public class CommentController : ControllerBase
 {

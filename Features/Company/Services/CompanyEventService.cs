@@ -28,7 +28,7 @@ public class CompanyEventService : ICompanyEventService
             var newEvent = new Event
             {
                 Title = dto.Title,
-                Description = dto.Description,
+                Description = dto.Description ?? string.Empty,
                 Category = dto.Category,
                 EventDate = dto.EventDate,
                 EndDate = dto.EndDate,

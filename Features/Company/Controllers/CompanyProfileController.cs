@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Eventhandler.Models.Shared;
-using Eventhandler.Features.Company.DTOs;
+﻿using Eventhandler.Features.Company.DTOs;
 using Eventhandler.Features.Company.Services;
+using Eventhandler.Middleware;
+using Eventhandler.Models.Shared;
 
 namespace Eventhandler.Features.Company.Controllers;
 
@@ -11,16 +11,16 @@ public class CompanyProfileController : BaseController
 {
     private readonly ICompanyProfileService _profileService;
     private readonly ILogger<CompanyProfileController> _logger;
+    private readonly CurrentUser _currentUser;
 
-    public CompanyProfileController(ICompanyProfileService profileService, ILogger<CompanyProfileController> logger)
+    public CompanyProfileController(
+        ICompanyProfileService profileService,
+        ILogger<CompanyProfileController> logger,
+        CurrentUser currentUser)
     {
         _profileService = profileService;
         _logger = logger;
-    }
-
-    private string GetCompanyIdFromHeader()
-    {
-        return Request.Headers["X-User-Id"].ToString();
+        _currentUser = currentUser;
     }
 
     [HttpGet("exists")]
@@ -28,7 +28,7 @@ public class CompanyProfileController : BaseController
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = _currentUser.Id;
 
             if (string.IsNullOrEmpty(companyId))
                 return Ok(ApiResponseDto<bool>.Ok(false, "CompanyId manquant"));
@@ -48,7 +48,7 @@ public class CompanyProfileController : BaseController
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = _currentUser.Id;
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<CompanyProfileDto>.Fail("Non authentifié"));
@@ -72,7 +72,7 @@ public class CompanyProfileController : BaseController
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = _currentUser.Id;
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<CompanyProfileDto>.Fail("Non authentifié"));
@@ -99,7 +99,7 @@ public class CompanyProfileController : BaseController
     {
         try
         {
-            var companyId = GetCompanyIdFromHeader();
+            var companyId = _currentUser.Id;
 
             if (string.IsNullOrEmpty(companyId))
                 return Unauthorized(ApiResponseDto<CompanyProfileDto>.Fail("Non authentifié"));

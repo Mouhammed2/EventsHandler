@@ -3,21 +3,23 @@ using Eventhandler.Models.Shared;
 using Eventhandler.Features.Client.DTOs.User;
 using Eventhandler.Features.Client.Services;
 using Eventhandler.Middleware.DTO;
+using Eventhandler.Middleware;
 
 namespace Eventhandler.Features.Client.Controllers;
 
 [ApiController]
-[Route("api/profile")]
 [Produces("application/json")]
-public class UserProfileController : ControllerBase
+public class UserProfileController : BaseController
 {
     private readonly IUserProfileService _profileService;
     private readonly ILogger<UserProfileController> _logger;
+    private readonly CurrentUser _currentUser;
 
-    public UserProfileController(IUserProfileService profileService, ILogger<UserProfileController> logger)
+    public UserProfileController(IUserProfileService profileService, ILogger<UserProfileController> logger, CurrentUser currentUser)
     {
         _profileService = profileService;
         _logger = logger;
+        _currentUser = currentUser; 
     }
 
     // Récupérer l'userId directement du header (sans passer par le middleware)
@@ -41,7 +43,7 @@ public class UserProfileController : ControllerBase
     {
         try
         {
-            var userId = GetUserIdFromHeader();
+            string userId = _currentUser.Id;
 
             _logger.LogInformation($"ProfileExists - UserId: '{userId}'");
 

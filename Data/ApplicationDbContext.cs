@@ -17,6 +17,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<EventValidation> EventValidations { get; set; }
     public DbSet<UserProfile> UserProfiles { get; set; }
+    public DbSet<UserPreferences> UserPreferences { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -200,6 +201,29 @@ public class ApplicationDbContext : DbContext
 
             entity.HasIndex(e => e.UserId).IsUnique();
             entity.HasIndex(e => e.Role);
+        });
+
+        // ===== CONFIGURATION USERPREFERENCES =====
+        modelBuilder.Entity<UserPreferences>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.UserId).IsRequired().HasMaxLength(255);
+            entity.Property(e => e.PreferredCategories).HasMaxLength(500);
+            entity.Property(e => e.PreferredCities).HasMaxLength(500);
+            entity.Property(e => e.Language).HasDefaultValue("fr").HasMaxLength(10);
+            entity.Property(e => e.Theme).HasMaxLength(20);
+            entity.Property(e => e.EmailNotifications).HasDefaultValue(true);
+            entity.Property(e => e.PushNotifications).HasDefaultValue(true);
+            entity.Property(e => e.EventReminders).HasDefaultValue(true);
+            entity.Property(e => e.NewEventAlerts).HasDefaultValue(true);
+            entity.Property(e => e.FavoriteEventUpdates).HasDefaultValue(true);
+            entity.Property(e => e.ProfileVisible).HasDefaultValue(true);
+            entity.Property(e => e.AllowComments).HasDefaultValue(true);
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+            entity.Property(e => e.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+            entity.HasIndex(e => e.UserId).IsUnique();
         });
     }
 }

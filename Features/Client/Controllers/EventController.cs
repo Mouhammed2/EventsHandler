@@ -7,7 +7,7 @@ using Eventhandler.Middleware;
 namespace Eventhandler.Features.Client.Controllers;
 
 [ApiController]
-[Route("api/event")]
+[Route("api/eventhandler/event")]
 [Produces("application/json")]
 public class EventController : ControllerBase
 {

@@ -1,53 +1,67 @@
-﻿using Eventhandler.Middleware.DTO;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
+using System.Security.Claims;
 
 namespace Eventhandler.Middleware;
 
-public class UserContextMiddleware
+public class UserContextMiddleware(RequestDelegate next, ILogger<UserContextMiddleware> logger)
 {
-    private readonly RequestDelegate _next;
-
-    public UserContextMiddleware(RequestDelegate next)
-    {
-        _next = next;
-    }
-
-    public async Task InvokeAsync(HttpContext context)
+    public async Task Invoke(HttpContext context, CurrentUser currentUser)
     {
         var userId = context.Request.Headers["X-User-Id"].ToString();
-        var userRole = context.Request.Headers["X-User-Role"].ToString();
+        var role = context.Request.Headers["X-User-Role"].ToString();
+        
+        logger.LogInformation("UserContextMiddleware: Initial X-User-Id from header: '{UserId}'", userId);
 
-        // Nettoyer le rôle
-        if (userRole.StartsWith("ROLE_"))
-            userRole = userRole.Substring(5);
-
-        userRole = string.IsNullOrEmpty(userRole) ? "CLIENT" : userRole.ToUpper();
-
-        var userContext = new UserContext
+        // If X-User-Id is not provided, try to extract from JWT token
+        if (string.IsNullOrEmpty(userId))
         {
-            UserId = userId,
-            Role = userRole
-        };
-
-        context.Items["UserContext"] = userContext;
-
-        // Vérification ADMIN pour routes protégées
-        var path = context.Request.Path.ToString();
-
-        if (path.StartsWith("/api/admin") && userContext.Role != "ADMIN")
-        {
-            context.Response.StatusCode = 403;
-            await context.Response.WriteAsJsonAsync(new { error = "Accès interdit - Admin requis" });
-            return;
+            var authHeader = context.Request.Headers["Authorization"].ToString();
+            logger.LogInformation("UserContextMiddleware: Authorization header present: {HasAuth}", !string.IsNullOrEmpty(authHeader));
+            
+            if (!string.IsNullOrEmpty(authHeader) && authHeader.StartsWith("Bearer "))
+            {
+                var token = authHeader.Substring("Bearer ".Length);
+                logger.LogInformation("UserContextMiddleware: Token length: {TokenLength}", token.Length);
+                
+                try
+                {
+                    var handler = new JwtSecurityTokenHandler();
+                    var jwtToken = handler.ReadJwtToken(token);
+                    
+                    // Log all claims for debugging
+                    var claimTypes = string.Join(", ", jwtToken.Claims.Select(c => $"{c.Type}={c.Value}"));
+                    logger.LogInformation("UserContextMiddleware: JWT Claims: {Claims}", claimTypes);
+                    
+                    // Try multiple claim types for user ID (both standard and custom)
+                    var userIdClaims = new[] { "userId", "id", "sub", "nameid", ClaimTypes.NameIdentifier };
+                    userId = jwtToken.Claims.FirstOrDefault(c => userIdClaims.Contains(c.Type))?.Value;
+                    logger.LogInformation("UserContextMiddleware: Extracted userId from token: '{ExtractedUserId}'", userId);
+                    
+                    // Try multiple claim types for role
+                    var roleClaims = new[] { "role", "roles", ClaimTypes.Role };
+                    role = jwtToken.Claims.FirstOrDefault(c => roleClaims.Contains(c.Type))?.Value ?? "USER";
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "UserContextMiddleware: Failed to parse JWT token");
+                }
+            }
         }
 
-        await _next(context);
-    }
-}
+        // Set default values
+        userId ??= "0";
+        role ??= "USER";
 
-public static class UserContextMiddlewareExtensions
-{
-    public static IApplicationBuilder UseUserContext(this IApplicationBuilder builder)
-    {
-        return builder.UseMiddleware<UserContextMiddleware>();
+        logger.LogInformation("UserContextMiddleware: Final userId='{FinalUserId}', role='{FinalRole}'", userId, role);
+
+        // Inject headers so controllers reading Request.Headers directly can see them
+        context.Request.Headers["X-User-Id"] = userId;
+        context.Request.Headers["X-User-Role"] = role;
+
+        currentUser.Id = userId;
+        currentUser.Role = role;
+
+        await next(context);
     }
 }

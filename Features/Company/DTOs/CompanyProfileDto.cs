@@ -3,7 +3,7 @@
 
     public class CompanyProfileDto
     {
-        public string Id { get; set; }
+        public string Id { get; set; } = string.Empty;
         public string CompanyId { get; set; } = string.Empty;
         public string CompanyName { get; set; } = string.Empty;
         public string? Siret { get; set; }

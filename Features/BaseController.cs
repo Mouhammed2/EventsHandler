@@ -2,7 +2,7 @@
 
 namespace Eventhandler.Features
 {
-    [Route("api/event/[Controller]")]
+    [Route("api/eventhandler/[controller]")]
 
     public class BaseController : Controller
     {
