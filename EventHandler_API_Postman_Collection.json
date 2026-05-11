@@ -1,0 +1,1743 @@
+{
+  "info": {
+    "name": "EventHandler API",
+    "description": "Complete API collection for EventHandler - Event Management Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345"
+  },
+  "item": [
+    {
+      "name": "🔍 Debug",
+      "item": [
+        {
+          "name": "Debug Headers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventhandler/debug/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "eventhandler", "debug", "headers"]
+            },
+            "description": "View request headers for debugging"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👤 Client",
+      "item": [
+        {
+          "name": "📅 Events",
+          "item": [
+            {
+              "name": "Search Events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/event?city={{city}}&category={{category}}&page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "event"],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": "{{city}}"
+                    },
+                    {
+                      "key": "category",
+                      "value": "{{category}}"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "Search events with filters"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Event Details",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/event/{{eventId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "event", "{{eventId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Events for Map",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/event/map?city={{city}}&category={{category}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "event", "map"],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": "{{city}}"
+                    },
+                    {
+                      "key": "category",
+                      "value": "{{category}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Share Event",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/event/{{eventId}}/share",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "event", "{{eventId}}", "share"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "⭐ Favorites",
+          "item": [
+            {
+              "name": "Toggle Favorite",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/favorites/toggle?eventId={{eventId}}&userId={{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "favorites", "toggle"],
+                  "query": [
+                    {
+                      "key": "eventId",
+                      "value": "{{eventId}}"
+                    },
+                    {
+                      "key": "userId",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Check Favorite Status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/favorites/status?eventId={{eventId}}&userId={{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "favorites", "status"],
+                  "query": [
+                    {
+                      "key": "eventId",
+                      "value": "{{eventId}}"
+                    },
+                    {
+                      "key": "userId",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get User Favorites",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/favorites/user/{{userId}}?page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "favorites", "user", "{{userId}}"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "💬 Comments",
+          "item": [
+            {
+              "name": "Add Comment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"Great event! Looking forward to it.\",\n  \"rating\": 5\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/comments/event/{{eventId}}?userId={{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "comments", "event", "{{eventId}}"],
+                  "query": [
+                    {
+                      "key": "userId",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Event Comments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/comments/event/{{eventId}}?page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "comments", "event", "{{eventId}}"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Comment",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/comments/{{commentId}}?userId={{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "comments", "{{commentId}}"],
+                  "query": [
+                    {
+                      "key": "userId",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "🔔 Notifications",
+          "item": [
+            {
+              "name": "Get User Notifications",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/notifications/user/{{userId}}?isRead=false&page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "notifications", "user", "{{userId}}"],
+                  "query": [
+                    {
+                      "key": "isRead",
+                      "value": "false"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Unread Count",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/notifications/user/{{userId}}/unread-count",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "notifications", "user", "{{userId}}", "unread-count"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Mark as Read",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/notifications/{{notificationId}}/read?userId={{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "notifications", "{{notificationId}}", "read"],
+                  "query": [
+                    {
+                      "key": "userId",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Mark All as Read",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/notifications/user/{{userId}}/read-all",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "notifications", "user", "{{userId}}", "read-all"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "👤 Profile",
+          "item": [
+            {
+              "name": "Profile Exists",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/profile/exists",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "profile", "exists"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get My Profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "profile"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Complete Profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phoneNumber\": \"+33612345678\",\n  \"address\": \"123 Main St\",\n  \"city\": \"Paris\",\n  \"country\": \"France\",\n  \"birthDate\": \"1990-01-01\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/profile/complete",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "profile", "complete"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe Updated\",\n  \"phoneNumber\": \"+33612345678\",\n  \"city\": \"Lyon\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "profile"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Ping",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/profile/ping",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "profile", "ping"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "⚙️ Preferences",
+          "item": [
+            {
+              "name": "Get Preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/preferences",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "preferences"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Preferences Exist",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/preferences/exists",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "preferences", "exists"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Initialize Preferences",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/preferences/init",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "preferences", "init"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Preferences",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{userId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "CLIENT",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"emailNotifications\": true,\n  \"pushNotifications\": true,\n  \"eventReminders\": true,\n  \"newEventAlerts\": true,\n  \"favoriteEventUpdates\": true,\n  \"preferredCategories\": [\"Music\", \"Sports\"],\n  \"preferredCities\": [\"Paris\", \"Lyon\"],\n  \"maxPriceRange\": 100,\n  \"language\": \"fr\",\n  \"theme\": \"light\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/client/preferences",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "client", "preferences"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🏢 Company",
+      "item": [
+        {
+          "name": "📅 Events",
+          "item": [
+            {
+              "name": "Create Event",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Summer Festival\",\n  \"description\": \"Annual music festival with great artists\",\n  \"eventDate\": \"2026-07-20T18:00:00Z\",\n  \"endDate\": \"2026-07-22T23:00:00Z\",\n  \"location\": \"Paris\",\n  \"exactAddress\": \"Champ de Mars, 2 Allée Adrienne Lecouvreur\",\n  \"latitude\": 48.8566,\n  \"longitude\": 2.3522,\n  \"maxParticipants\": 5000,\n  \"price\": 50.00,\n  \"category\": \"Music\",\n  \"imageUrl\": \"https://example.com/festival.jpg\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/events",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "events"]
+                },
+                "description": "Create event (goes to PENDING validation)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get My Events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/events",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "events"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Event",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Summer Festival 2026\",\n  \"description\": \"Updated description\",\n  \"price\": 55.00\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/events/{{eventId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "events", "{{eventId}}"]
+                },
+                "description": "Only works if event is still PENDING"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "🏢 Profile",
+          "item": [
+            {
+              "name": "Profile Exists",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/profile/exists",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "profile", "exists"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get My Profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "profile"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Complete Profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"ABC Events\",\n  \"siret\": \"12345678901234\",\n  \"vatNumber\": \"FR12345678901\",\n  \"email\": \"contact@abcevents.com\",\n  \"phone\": \"+33123456789\",\n  \"address\": \"123 Business St\",\n  \"city\": \"Paris\",\n  \"postalCode\": \"75001\",\n  \"country\": \"France\",\n  \"website\": \"https://abcevents.com\",\n  \"description\": \"Professional event organizer since 2010\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/profile/complete",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "profile", "complete"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{companyId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "COMPANY",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"ABC Events Updated\",\n  \"phone\": \"+33198765432\",\n  \"description\": \"Updated description\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/company/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "company", "profile"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "👑 Admin",
+      "item": [
+        {
+          "name": "📅 Events",
+          "item": [
+            {
+              "name": "Get Pending Events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events/pending?page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events", "pending"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get All Events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events?status=PENDING&page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events"],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "PENDING"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Event by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events/{{eventId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events", "{{eventId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Approve Event",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"APPROVED\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events/{{eventId}}/validate",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events", "{{eventId}}", "validate"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reject Event",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"REJECTED\",\n  \"rejectionReason\": \"Incomplete venue information\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events/{{eventId}}/validate",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events", "{{eventId}}", "validate"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Event",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/events/{{eventId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "events", "{{eventId}}"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "📢 Notifications",
+          "item": [
+            {
+              "name": "Send to User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Special Offer\",\n  \"message\": \"Get 20% off on summer events!\",\n  \"type\": \"PROMO\",\n  \"referenceId\": null,\n  \"referenceType\": null\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/notifications/send-to-user/{{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "notifications", "send-to-user", "{{userId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Broadcast to All",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"New Feature Available\",\n  \"message\": \"Check out our new map view!\",\n  \"type\": \"INFO\",\n  \"targetUserIds\": null\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/notifications/broadcast",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "notifications", "broadcast"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Broadcast to Specific Users",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"VIP Event Invitation\",\n  \"message\": \"Exclusive event just for you!\",\n  \"type\": \"EVENT\",\n  \"targetUserIds\": \"[\\\"user123\\\", \\\"user456\\\"]\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/notifications/broadcast-to-users",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "notifications", "broadcast-to-users"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Notify About New Event",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/notifications/notify-new-event/{{eventId}}?eventTitle=Summer%20Festival&category=Music",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "notifications", "notify-new-event", "{{eventId}}"],
+                  "query": [
+                    {
+                      "key": "eventTitle",
+                      "value": "Summer Festival"
+                    },
+                    {
+                      "key": "category",
+                      "value": "Music"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Notify About Event Update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/notifications/notify-event-update/{{eventId}}?eventTitle=Summer%20Festival&updateType=modifié",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "notifications", "notify-event-update", "{{eventId}}"],
+                  "query": [
+                    {
+                      "key": "eventTitle",
+                      "value": "Summer Festival"
+                    },
+                    {
+                      "key": "updateType",
+                      "value": "modifié"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "🏢 Companies",
+          "item": [
+            {
+              "name": "Get All Companies",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/companies?isActive=true&page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "companies"],
+                  "query": [
+                    {
+                      "key": "isActive",
+                      "value": "true"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Company by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/companies/{{companyId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "companies", "{{companyId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Activate Company",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": true\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/companies/{{companyId}}/status",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "companies", "{{companyId}}", "status"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deactivate Company",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": false\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/companies/{{companyId}}/status",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "companies", "{{companyId}}", "status"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Company",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/companies/{{companyId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "companies", "{{companyId}}"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "👥 Users",
+          "item": [
+            {
+              "name": "Get All Users",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/users?role=CLIENT&page=1&pageSize=20",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "users"],
+                  "query": [
+                    {
+                      "key": "role",
+                      "value": "CLIENT"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get User by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/users/{{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "users", "{{userId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update User Role",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"role\": \"COMPANY\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/users/{{userId}}/role",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "users", "{{userId}}", "role"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete User",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/users/{{userId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "users", "{{userId}}"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "📊 Dashboard",
+          "item": [
+            {
+              "name": "Get Dashboard Stats",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/dashboard/stats",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "dashboard", "stats"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Monthly Stats",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-User-Id",
+                    "value": "{{adminId}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-User-Role",
+                    "value": "ADMIN",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/eventhandler/admin/dashboard/monthly/2026",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "eventhandler", "admin", "dashboard", "monthly", "2026"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set default values if not already set",
+          "pm.globals.set('baseUrl', pm.globals.get('baseUrl') || 'http://localhost:5138');",
+          "pm.globals.set('userId', pm.globals.get('userId') || 'user123');",
+          "pm.globals.set('companyId', pm.globals.get('companyId') || 'company456');",
+          "pm.globals.set('adminId', pm.globals.get('adminId') || 'admin789');",
+          "pm.globals.set('eventId', pm.globals.get('eventId') || '1');",
+          "pm.globals.set('category', pm.globals.get('category') || 'Music');",
+          "pm.globals.set('city', pm.globals.get('city') || 'Paris');",
+          "pm.globals.set('commentId', pm.globals.get('commentId') || '1');",
+          "pm.globals.set('notificationId', pm.globals.get('notificationId') || '1');"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5138",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "user123",
+      "type": "string"
+    },
+    {
+      "key": "companyId",
+      "value": "company456",
+      "type": "string"
+    },
+    {
+      "key": "adminId",
+      "value": "admin789",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "category",
+      "value": "Music",
+      "type": "string"
+    },
+    {
+      "key": "city",
+      "value": "Paris",
+      "type": "string"
+    },
+    {
+      "key": "commentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "notificationId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\controllers\\userprofilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\controllers\\userprofilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\middleware\\usercontextmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\middleware\\usercontextmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\services\\companyprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\services\\companyprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\controllers\\companyprofilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\controllers\\companyprofilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\middleware\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\middleware\\currentuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\services\\companyeventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\services\\companyeventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\company.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\company.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\dtos\\companyeventresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\dtos\\companyeventresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\dtos\\companyprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\dtos\\companyprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\favorite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\favorite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\eventvalidation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\eventvalidation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\dtos\\user\\userprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\dtos\\user\\userprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\company\\services\\icompanyeventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\company\\services\\icompanyeventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\controllers\\favoritecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\controllers\\favoritecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\services\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\services\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\services\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\services\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\dtos\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\dtos\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\dtos\\createcommentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\dtos\\createcommentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\models\\entities\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\models\\entities\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\services\\userprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\services\\userprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\dtos\\usercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\dtos\\usercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|c:\\users\\ahmed\\source\\repos\\eventhandler\\eventhandler\\features\\client\\services\\iuserprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5008202B-7A08-4157-9F85-B150B0D6DE4B}|Eventhandler\\Eventhandler.csproj|solutionrelative:eventhandler\\features\\client\\services\\iuserprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserContextMiddleware.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Middleware\\UserContextMiddleware.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Middleware\\UserContextMiddleware.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Middleware\\UserContextMiddleware.cs",
+              "RelativeToolTip": "Eventhandler\\Middleware\\UserContextMiddleware.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:52:21.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CompanyProfileController.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Controllers\\CompanyProfileController.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\Controllers\\CompanyProfileController.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Controllers\\CompanyProfileController.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\Controllers\\CompanyProfileController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwCMAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:44:25.807Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CurrentUser.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Middleware\\CurrentUser.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Middleware\\CurrentUser.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Middleware\\CurrentUser.cs",
+              "RelativeToolTip": "Eventhandler\\Middleware\\CurrentUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAUAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T18:36:26.442Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserProfileController.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\UserProfileController.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Controllers\\UserProfileController.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\UserProfileController.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Controllers\\UserProfileController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T14:27:06.007Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Eventhandler\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Eventhandler\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-01T18:18:47.994Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CompanyProfileService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\CompanyProfileService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\Services\\CompanyProfileService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\CompanyProfileService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\Services\\CompanyProfileService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAlwBcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:47:05.609Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Program.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Program.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Program.cs",
+              "RelativeToolTip": "Eventhandler\\Program.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAADUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T18:17:35.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "NotificationController.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\NotificationController.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Controllers\\NotificationController.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\NotificationController.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Controllers\\NotificationController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAmwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:07:58.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\BaseController.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\BaseController.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\BaseController.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\BaseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T17:52:17.088Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CompanyEventService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\CompanyEventService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\Services\\CompanyEventService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\CompanyEventService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\Services\\CompanyEventService.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAIwIwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:08:36.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Company.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Company.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\Company.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Company.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\Company.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAIwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:49:27.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Event.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Event.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\Event.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Event.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\Event.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAywCMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:25:15.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CompanyEventResponseDto.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\DTOs\\CompanyEventResponseDto.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\DTOs\\CompanyEventResponseDto.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\DTOs\\CompanyEventResponseDto.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\DTOs\\CompanyEventResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAIwBcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:07:00.616Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CompanyProfileDto.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\DTOs\\CompanyProfileDto.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\DTOs\\CompanyProfileDto.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\DTOs\\CompanyProfileDto.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\DTOs\\CompanyProfileDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAMAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:41:05.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Notification.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\Notification.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Notification.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\Notification.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAqwA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:06:19.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Favorite.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Favorite.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\Favorite.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Favorite.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\Favorite.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T19:55:34.258Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "EventValidation.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\EventValidation.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\EventValidation.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\EventValidation.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\EventValidation.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAgwCEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T19:55:22.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "UserProfileDto.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\User\\UserProfileDto.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\DTOs\\User\\UserProfileDto.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\User\\UserProfileDto.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\DTOs\\User\\UserProfileDto.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T19:47:51.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ICompanyEventService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\ICompanyEventService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Company\\Services\\ICompanyEventService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Company\\Services\\ICompanyEventService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Company\\Services\\ICompanyEventService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T18:08:20.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FavoriteService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\FavoriteService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Services\\FavoriteService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\FavoriteService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Services\\FavoriteService.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAIwIoAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:24:44.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "FavoriteController.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\FavoriteController.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Controllers\\FavoriteController.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Controllers\\FavoriteController.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Controllers\\FavoriteController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAIwFYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:19:45.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "INotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\INotificationService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Services\\INotificationService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\INotificationService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Services\\INotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:03:07.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Services\\NotificationService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\NotificationService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Services\\NotificationService.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAIwGgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:02:33.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "NotificationDto.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\NotificationDto.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\DTOs\\NotificationDto.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\NotificationDto.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\DTOs\\NotificationDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T17:00:59.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CreateCommentDto.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\CreateCommentDto.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\DTOs\\CreateCommentDto.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\CreateCommentDto.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\DTOs\\CreateCommentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T16:32:24.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Comment.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Comment.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Models\\Entities\\Comment.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Models\\Entities\\Comment.cs",
+              "RelativeToolTip": "Eventhandler\\Models\\Entities\\Comment.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T16:32:08.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "UserProfileService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\UserProfileService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Services\\UserProfileService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\UserProfileService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Services\\UserProfileService.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAADwv5oAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T20:52:45.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "UserContext.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\UserContext.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\DTOs\\UserContext.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\DTOs\\UserContext.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\DTOs\\UserContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T19:40:38.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "IUserProfileService.cs",
+              "DocumentMoniker": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\IUserProfileService.cs",
+              "RelativeDocumentMoniker": "Eventhandler\\Features\\Client\\Services\\IUserProfileService.cs",
+              "ToolTip": "C:\\Users\\ahmed\\source\\repos\\Eventhandler\\Eventhandler\\Features\\Client\\Services\\IUserProfileService.cs",
+              "RelativeToolTip": "Eventhandler\\Features\\Client\\Services\\IUserProfileService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T20:13:55.382Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

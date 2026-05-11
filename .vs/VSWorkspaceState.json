@@ -1,0 +1,17 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Eventhandler",
+    "\\Eventhandler\\Features",
+    "\\Eventhandler\\Features\\Client",
+    "\\Eventhandler\\Features\\Client\\Services",
+    "\\Eventhandler\\Helpers",
+    "\\Eventhandler\\Helpers\\Constants",
+    "\\Eventhandler\\Models",
+    "\\Eventhandler\\Models\\DTOs",
+    "\\Eventhandler\\Models\\DTOs\\Event",
+    "\\Eventhandler\\Models\\DTOs\\Notification"
+  ],
+  "SelectedNode": "\\Eventhandler\\Features\\Client\\Controllers",
+  "PreviewInSolutionExplorer": false
+}
